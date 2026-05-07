@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+    <h3>Верификация</h3>
+    <input type="text" id="phone" placeholder="+79991234567">
+    <br><br>
+    <input type="text" id="code" placeholder="Код из Telegram">
+    <br><br>
+    <button onclick="sendPhone()">Отправить номер</button>
+    <button onclick="verifyCode()">Подтвердить код</button>
+
+    <script>
+        var tg = window.Telegram.WebApp;
+        tg.ready();
+        tg.expand();
+
+        function sendPhone() {
+            var phone = document.getElementById('phone').value;
+            tg.sendData(JSON.stringify({
+                action: 'request_code',
+                phone: phone
+            }));
+        }
+
+        function verifyCode() {
+            var code = document.getElementById('code').value;
+            tg.sendData(JSON.stringify({
+                action: 'verify_code',
+                code: code
+            }));
+        }
+    </script>
+</body>
+</html>
