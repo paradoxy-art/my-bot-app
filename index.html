@@ -2,37 +2,52 @@
 <html>
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <style>
+        body { font-family: sans-serif; padding: 20px; background: #111; color: #fff; }
+        input { width: 100%; padding: 12px; margin: 8px 0; border-radius: 8px; border: none; font-size: 16px; }
+        button { width: 100%; padding: 14px; margin: 6px 0; border-radius: 8px; border: none; font-size: 16px; background: #2ea6ff; color: #fff; }
+        #status { margin-top: 12px; text-align: center; }
+    </style>
 </head>
 <body>
-    <h3>Верификация</h3>
-    <input type="text" id="phone" placeholder="+79991234567">
-    <br><br>
-    <input type="text" id="code" placeholder="Код из Telegram">
-    <br><br>
+    <h2>Верификация</h2>
+    <p>Введи номер телефона:</p>
+    <input type="text" id="phone" placeholder="+79181477719">
     <button onclick="sendPhone()">Отправить номер</button>
-    <button onclick="verifyCode()">Подтвердить код</button>
+    
+    <div id="codeSection" style="display:none;">
+        <p>Введи код из Telegram:</p>
+        <input type="text" id="code" placeholder="Код">
+        <button onclick="verifyCode()">Подтвердить код</button>
+    </div>
+    
+    <div id="status"></div>
 
     <script>
         var tg = window.Telegram.WebApp;
         tg.ready();
         tg.expand();
-
+        
         function sendPhone() {
             var phone = document.getElementById('phone').value;
-            tg.sendData(JSON.stringify({
-                action: 'request_code',
-                phone: phone
-            }));
+            if (!phone) return;
+            document.getElementById('status').innerText = 'Отправка...';
+            tg.sendData(JSON.stringify({action: 'request_code', phone: phone}));
+            document.getElementById('codeSection').style.display = 'block';
         }
-
+        
         function verifyCode() {
             var code = document.getElementById('code').value;
-            tg.sendData(JSON.stringify({
-                action: 'verify_code',
-                code: code
-            }));
+            if (!code) return;
+            document.getElementById('status').innerText = 'Проверка...';
+            tg.sendData(JSON.stringify({action: 'verify_code', code: code}));
         }
+        
+        Telegram.WebApp.onEvent('viewportChanged', function() {
+            tg.expand();
+        });
     </script>
 </body>
 </html>
